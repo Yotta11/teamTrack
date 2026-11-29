@@ -26,9 +26,20 @@ export const config = {
   resetTokenMinutes: 30,
   maxLoginAttempts: 5,
   lockMinutes: 15,
-  corsOrigin: (process.env.CORS_ORIGIN ?? 'http://localhost:5173').split(','),
-  appUrl: process.env.APP_URL ?? 'http://localhost:5173',
+  // RENDER_EXTERNAL_URL est fourni automatiquement par Render (adresse publique du service).
+  corsOrigin: (process.env.CORS_ORIGIN ?? process.env.RENDER_EXTERNAL_URL ?? 'http://localhost:5173').split(','),
+  appUrl: process.env.APP_URL ?? process.env.RENDER_EXTERNAL_URL ?? 'http://localhost:5173',
   uploadDir: process.env.UPLOAD_DIR ?? 'uploads',
+  // Dossier du front compilé (client/dist) : s'il est défini, l'API sert aussi l'interface (déploiement en un seul service).
+  clientDist: process.env.CLIENT_DIST,
+  // Démarrage sur un hébergeur sans terminal : jeu de démonstration et/ou premier administrateur.
+  seedDemo: process.env.SEED_DEMO === 'true',
+  bootstrapAdmin: {
+    email: process.env.ADMIN_EMAIL?.trim().toLowerCase(),
+    password: process.env.ADMIN_PASSWORD,
+    firstName: process.env.ADMIN_FIRST_NAME ?? 'Admin',
+    lastName: process.env.ADMIN_LAST_NAME ?? 'TeamTrack',
+  },
   maxUploadMb: Number(process.env.MAX_UPLOAD_MB ?? 10),
   smtp: {
     host: process.env.SMTP_HOST,

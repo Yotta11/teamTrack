@@ -1,0 +1,31 @@
+# Déploiement gratuit sur Render (Blueprint) : un seul service web qui sert l'API et l'interface.
+# Base de données : PostgreSQL gratuit chez Neon (voir docs/DEPLOIEMENT_GRATUIT.md).
+services:
+  - type: web
+    name: teamtrack
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: >-
+      npm --prefix client ci --include=dev &&
+      npm --prefix client run build &&
+      npm --prefix server ci --include=dev &&
+      npm --prefix server run build
+    startCommand: npm --prefix server start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false # à coller lors de la création : chaîne de connexion Neon
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_DIST
+        value: ../client/dist
+      - key: VITE_SHOW_DEMO
+        value: "true" # affiche les comptes de démonstration sur l'écran de connexion
+      - key: SEED_DEMO
+        value: "true" # charge les données de démonstration au premier démarrage (base vide)

@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
@@ -78,6 +79,22 @@ export function createApp() {
   app.use('/api/activity', activityRouter);
 
   app.use('/api', notFoundHandler);
+
+  // Interface React servie par l'API (même origine : cookies de session et CORS sans configuration).
+  if (config.clientDist) {
+    const dist = path.resolve(config.clientDist);
+    if (fs.existsSync(path.join(dist, 'index.html'))) {
+      app.use('/assets', express.static(path.join(dist, 'assets'), { maxAge: '1y', immutable: true }));
+      app.use(express.static(dist, { index: false, maxAge: '1h' }));
+      app.get(/^\/(?!api\/|uploads\/).*/, (_req, res) => {
+        res.setHeader('Cache-Control', 'no-cache');
+        res.sendFile(path.join(dist, 'index.html'));
+      });
+    } else {
+      console.warn(`CLIENT_DIST défini mais ${dist}/index.html est introuvable : l'interface ne sera pas servie.`);
+    }
+  }
+
   app.use(errorHandler);
   return app;
 }
