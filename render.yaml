@@ -1,5 +1,4 @@
-# Déploiement gratuit sur Render (Blueprint) : un seul service web qui sert l'API et l'interface.
-# Base de données : PostgreSQL gratuit chez Neon (voir docs/DEPLOIEMENT_GRATUIT.md).
+
 services:
   - type: web
     name: teamtrack
