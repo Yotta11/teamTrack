@@ -76,7 +76,7 @@ export function errorMessage(err: unknown, fallback = 'Une erreur est survenue.'
 export const errorCode = (err: unknown) => (err as AxiosError<ApiErrorBody>)?.response?.data?.error?.code;
 export const errorDetails = (err: unknown) => (err as AxiosError<ApiErrorBody>)?.response?.data?.error?.details;
 
-/** Téléchargement authentifié d'un fichier (exports, pièces jointes). */
+
 export async function download(url: string, fallbackName = 'fichier') {
   const res = await api.get(url, { responseType: 'blob' });
   const disposition = res.headers['content-disposition'] as string | undefined;

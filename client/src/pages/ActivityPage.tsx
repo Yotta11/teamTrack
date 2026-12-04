@@ -83,6 +83,7 @@ export function ActivityTable({ audit = false }: { audit?: boolean }) {
   );
 }
 
+
 export default function ActivityPage() {
   return (
     <>
