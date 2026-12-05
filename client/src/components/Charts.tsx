@@ -58,7 +58,7 @@ export function BurndownChart({ data, unit, height = 260, formatX }: {
   );
 }
 
-/** Barres horizontales simples (répartition par type, par personne…). */
+/** Barres horizontales simples (répartition par type, par personne…)*/
 export function HBars({ items, max }: { items: { label: string; value: number; sub?: string }[]; max?: number }) {
   const top = max ?? Math.max(1, ...items.map((i) => i.value));
   return (

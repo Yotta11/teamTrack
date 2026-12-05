@@ -26,6 +26,7 @@ const SEVERITIES: { value: Severity; hint: string }[] = [
   { value: 'critical', hint: 'Je suis bloqué' },
 ];
 
+
 export function IssueFormModal({ open, onClose, defaults }: { open: boolean; onClose: () => void; defaults?: IssueDefaults }) {
   const qc = useQueryClient();
   const navigate = useNavigate();
